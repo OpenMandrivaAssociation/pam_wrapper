@@ -22,6 +22,7 @@ BuildRequires:  pkgconfig(python)
 BuildRequires:  pam-devel
 BuildRequires:  doxygen
 BuildRequires:  git
+BuildRequires:  make
 
 Recommends:     cmake
 Recommends:     pkgconfig
