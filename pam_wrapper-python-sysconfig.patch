@@ -1,0 +1,20 @@
+--- a/cmake/Modules/FindPythonSiteLibs.cmake	2023-08-08 10:54:56.000000000 +0200
++++ b/cmake/Modules/FindPythonSiteLibs.cmake	2026-12-13 00:17:06.576410966 +0100
+@@ -29,7 +29,7 @@
+     ### PYTHON_SITELIB
+     execute_process(
+         COMMAND
+-        ${PYTHON_EXECUTABLE} -c "from distutils.sysconfig import get_python_lib; print(get_python_lib(plat_specific=True, prefix=''))"
++        ${PYTHON_EXECUTABLE} -c "import sysconfig; print(sysconfig.get_path('platlib', vars={'base':'', 'platbase':''}).lstrip('/'))"
+         OUTPUT_VARIABLE
+             PYTHON_SITELIB_OUTPUT_VARIABLE
+         RESULT_VARIABLE
+@@ -43,7 +43,7 @@
+     ### PYTHON_SITEINC
+     execute_process(
+         COMMAND
+-            ${PYTHON_EXECUTABLE} -c "from distutils.sysconfig import get_python_inc; print(get_python_inc(plat_specific=True, prefix=''))"
++            ${PYTHON_EXECUTABLE} -c "import sys,sysconfig; p=sysconfig.get_config_var('prefix') or sys.prefix; i=sysconfig.get_path('include'); print(i[len(p):].lstrip('/') if i.startswith(p) else i)"
+         OUTPUT_VARIABLE
+             PYTHON_SITEINC_OUTPUT_VARIABLE
+         RESULT_VARIABLE
