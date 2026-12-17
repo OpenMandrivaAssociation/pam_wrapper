@@ -21,7 +21,6 @@ BuildRequires:  pkgconfig(cmocka)
 BuildRequires:  pkgconfig(python)
 BuildRequires:  pam-devel
 BuildRequires:  doxygen
-BuildRequires:  git
 BuildRequires:  make
 
 Recommends:     cmake
@@ -92,7 +91,10 @@ the header files for libpamtest
 
 
 %prep
-%autosetup -S git
+%autosetup
+# The upstream tarball contains a gitfile that points at the packager's
+# worktree. git init refuses to replace it, and the build does not use git.
+rm -f .git
 
 
 %build
