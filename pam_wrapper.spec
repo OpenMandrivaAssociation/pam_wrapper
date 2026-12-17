@@ -6,15 +6,14 @@
 %define testdevname %mklibname pamtest -d
 
 Name:           pam_wrapper
-Version:        1.1.5
-Release:        2
+Version:        1.1.8
+Release:        1
 
 Summary:        A tool to test PAM applications and PAM modules
 License:        GPLv3+
 Url:            https://cwrap.org/
 Group:          Development/Other
 Source0:        https://ftp.samba.org/pub/cwrap/%{name}-%{version}.tar.gz
-Patch0:         pam_wrapper-python-sysconfig.patch
 
 BuildRequires:  gnupg2
 BuildRequires:  cmake
